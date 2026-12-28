@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Toshbaqacha</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-screen="loading">
+<canvas id="scene" tabindex="0"></canvas>
+<canvas id="grit"></canvas><div id="burrow"></div><div id="hurt"></div><div id="fade"></div>
+<div id="hud">
+  <div id="track"><i id="fill"></i><span id="shoreMark"></span><b id="me"></b></div>
+  <div id="stats"><span id="lives"></span><span id="saved"></span></div>
+  <button id="pauseBtn" aria-label="Pause"><i></i><i></i></button>
+  <div id="arrows"></div>
+  <div id="stamina"><i></i></div>
+  <div id="note" aria-live="polite"></div>
+  <div id="prompt"><strong id="ptext"></strong><div id="pair"><kbd id="kA">A</kbd><kbd id="kD">D</kbd></div><div id="meter"><i></i></div></div>
+</div>
+<div id="touch">
+  <div id="stick"><i></i></div>
+  <button id="tDodge" data-t="bDodge"></button><button id="tHide"></button>
+  <button id="tLeft" aria-label="left">◀</button><button id="tRight" aria-label="right">▶</button>
+</div>
+<section id="loading" class="screen"><div id="crawl"></div><p data-t="loading"></p></section>
+<section id="start" class="screen">
+  <nav id="langs"><button data-lang="uz">Oʻzbekcha</button><button data-lang="ru">Русский</button><button data-lang="en">English</button></nav>
+  <header><h1 data-t="title"></h1><p class="tag" data-t="tag"></p></header>
+  <div id="levels"></div>
+  <button id="play" class="ink"></button>
+  <footer>
+    <ul class="keys pc"><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span data-t="move"></span></li><li><kbd data-t="mouse"></kbd> <span data-t="look"></span></li><li><kbd>Shift</kbd> <span data-t="hurry"></span></li><li><kbd data-t="space"></kbd> <span data-t="hide"></span></li><li><kbd>E</kbd> <span data-t="dodge"></span></li></ul>
+    <p class="finger" data-t="tipT"></p>
+    <div id="gfx"><span data-t="gfx"></span><button data-gfx="low" data-t="gLow"></button><button data-gfx="medium" data-t="gMed"></button><button data-gfx="high" data-t="gHigh"></button></div>
+  </footer>
+</section>
+<section id="pause" class="screen"><div class="slip"><h2 data-t="pause"></h2><button id="resume" class="ink" data-t="go"></button><button id="soundBtn" class="plain"></button><button class="toMenu plain" data-t="menu"></button><p class="tip"><span data-t="tipKid"></span> <span data-t="tipShade"></span></p></div></section>
+<section id="end" class="screen"><article id="card">
+  <figure><canvas id="photo"></canvas></figure>
+  <div id="back">
+    <div id="post"></div>
+    <h2 id="endTitle"></h2><div id="stars"></div>
+    <table id="sheet"></table>
+    <p id="total"><span data-t="sTotal"></span><b></b></p>
+    <p class="tip" id="endTip"></p>
+    <div class="row"><button id="nextBtn" class="ink" data-t="nextL"></button><button id="again" data-t="again"></button><button class="toMenu plain" data-t="menu"></button></div>
+  </div>
+</article></section>
+<script src="./tezcode-sdk.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
