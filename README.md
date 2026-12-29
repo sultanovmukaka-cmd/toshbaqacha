@@ -9,7 +9,7 @@
 - `npm install`, потом `npm run dev`: игра на http://localhost:8150 (`?all=1` открывает все уровни, `?phone=1` включает касания)
 - `npm test`: проверки логики и прохождение ботом, `npm run check`: типы
 - `npm run build`, потом `python tools/pack.py`: `toshbaqa.zip` для площадки
-- обложка: запустить `npm run dev` и `node tools/cover.mjs`, затем открыть http://localhost:8150/?cover=1&gfx=high&save=1, кадр 1200×1500 сохранится в `cover.png`. Окно страницы лучше сделать того же размера
+- обложка и широкая картинка: запустить `npm run dev` и `node tools/cover.mjs`, затем открыть http://localhost:8150/?cover=1&gfx=high&save=1 в окне 992×1060 и ту же ссылку с `&wide=1` в окне 1712×650. Сохранятся `cover.png` (1200×1500) и `banner.png` (1920×1080)
 - GitHub Pages берёт готовую сборку из ветки `gh-pages`
 - `node tools/frame.mjs`: готовая сборка в рамке с политикой безопасности, как на площадке, http://localhost:8152
 

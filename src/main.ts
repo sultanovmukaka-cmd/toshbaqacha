@@ -11,7 +11,7 @@ import { Blot, Dust, THEMES, World } from './world.ts';
 import { Q, type Quality } from './pbr.ts';
 import { reflects } from './mirror.ts';
 import './fonts.ts';
-import { postmark, stamp, starfish, turtle } from './stamps.ts';
+import { INKS, postmark, stamp, starfish, turtle } from './stamps.ts';
 import { drawGrit, Egg, EGG, Herd, ShotView, Smoke } from './action.ts';
 
 declare const DEV: boolean;
@@ -278,8 +278,20 @@ if (DEV && location.search.includes('cover')) setTimeout(() => {
   const put = (x: number, d: number, yaw: number, i: number) => { const p = stand(), b = sim.beach; p.x = x; p.z = -d; p.y = b.height(x, d); p.yaw = yaw; p.gait = i * 1.7 + 0.7; p.pitch = Math.atan2(b.height(x, d + 0.4) - b.height(x, d - 0.4), 0.8); p.lookY = 0.16; p.lookX = i ? 0 : -0.55; p.t = i; flock.add(p); return p; };
   const D = SHORE - 20, X = 5, shot = () => { const m = put(X, D, 1.05, 0); put(X - 2.6, D + 4.2, 0.1, 1); put(X + 1.3, D + 5, -0.1, 2); put(X - 0.4, D + 8, 0, 3); flock.flush(); cam.position.set(X + 1.25, m.y + 1.05, m.z + 2.65); cam.fov = 50; cam.updateProjectionMatrix(); cam.lookAt(X + 0.12, m.y + 0.7, m.z); world.ground?.contact(0, X, D, 0.62, 1); world.update(sim.time, cam.position, SHORE + 7, { x: X, d: D, y: 0 }, { x: 0, d: 1 }); world.prepare(renderer, cam, true); renderer.shadowMap.needsUpdate = true; paintFrame(); };
   view.draw = () => {}; shot(); shot();
-  const h = document.createElement('h1'); h.textContent = 'Toshbaqacha'; h.style.cssText = 'position:fixed;left:0;right:0;top:64px;font-size:176px;text-align:center;letter-spacing:-.03em'; document.body.append(h);
-  if (location.search.includes('save')) document.fonts.ready.then(() => { // кадр вместе с названием уходит в tools/cover.mjs
-    const c = document.createElement('canvas'), g = c.getContext('2d')!; c.width = 1200; c.height = 1500; shot(); g.drawImage(canvas, 0, 0, 1200, 1500); g.font = `700 176px ${getComputedStyle(document.body).fontFamily}`; g.letterSpacing = '-5px'; g.textAlign = 'center'; g.fillStyle = getComputedStyle(h).color; g.shadowColor = '#0008'; g.shadowBlur = 24; g.shadowOffsetY = 5; g.fillText('Toshbaqacha', 600, 216); c.toBlob((b) => fetch('http://127.0.0.1:8154', { method: 'POST', mode: 'no-cors', body: b }), 'image/png');
+  // Марка, как в меню. Размер окна должен совпадать с окошком марки: обложка 992×1060, широкая (&wide=1) 1712×650.
+  const wide = location.search.includes('wide'), CW = wide ? 1920 : 1200, CH = wide ? 1080 : 1500, k = INKS[0]!, PAD = 104, artH = CH - (wide ? 430 : 440);
+  if (location.search.includes('save')) document.fonts.load('100px Dela').then(() => { // готовая картинка уходит в tools/cover.mjs
+    const c = document.createElement('canvas'), g = c.getContext('2d')!; c.width = CW; c.height = CH; shot();
+    g.fillStyle = k.dark; g.fillRect(0, 0, CW, CH); const M = 44, w = CW - M * 2, H = CH - M * 2; g.shadowColor = '#0007'; g.shadowBlur = 26; g.shadowOffsetY = 8; g.fillStyle = k.paper; g.fillRect(M, M, w, H); g.shadowColor = 'transparent';
+    g.fillStyle = k.dark; const nx = Math.round(w / 46), ny = Math.round(H / 46), hole = (x: number, y: number) => { g.beginPath(); g.arc(x, y, 14, 0, 7); g.fill(); };
+    for (let i = 0; i <= nx; i++) { hole(M + (w * i) / nx, M); hole(M + (w * i) / nx, M + H); } for (let i = 1; i < ny; i++) { hole(M, M + (H * i) / ny); hole(M + w, M + (H * i) / ny); }
+    const aw = CW - PAD * 2; g.drawImage(canvas, PAD, PAD, aw, artH);
+    g.textBaseline = 'alphabetic'; g.letterSpacing = '-4px'; let fs = 260; do g.font = `${--fs}px Dela`; while (g.measureText('Toshbaqacha').width > (wide ? 1180 : aw)); g.fillText('Toshbaqacha', PAD - 4, PAD + artH + (CH - M - PAD - artH) / 2 + fs * 0.27);
+    // Штемпель в углу, наполовину на картинке, наполовину на поле
+    g.save(); g.translate(wide ? CW - 330 : CW - 300, PAD + (wide ? artH + 20 : 170)); g.rotate(-0.16); g.strokeStyle = g.fillStyle = '#c5402a'; g.globalAlpha = 0.92; g.letterSpacing = '0px';
+    const R = 128; for (const [r, l] of [[R, 8], [R * 0.6, 5]] as const) { g.lineWidth = l; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); } g.font = '800 31px Alegreya'; g.textAlign = 'center';
+    const T = 'TEZCODE GAMES • 2026 • '; for (let i = 0; i < T.length; i++) { g.save(); g.rotate((i / T.length) * Math.PI * 2 - 1.2); g.fillText(T[i]!, 0, -R * 0.72); g.restore(); }
+    g.scale(1.25, 1.25); g.translate(0, 4); g.fill(new Path2D('M11-14C19-25 33-27 41-15C44-10 44-4 42 0C36-8 27-11 15-6ZM-11-14C-19-25-33-27-41-15C-44-10-44-4-42 0C-36-8-27-11-15-6ZM9 17C16 17 23 24 23 32C16 32 9 28 5 22ZM-9 17C-16 17-23 24-23 32C-16 32-9 28-5 22ZM0-37C5-37 6.6-32 5.8-27L4-19H-4L-5.8-27C-6.6-32-5-37 0-37ZM0-22C11-22 18-12 18 0C18 13 9 23 0 26C-9 23-18 13-18 0C-18-12-11-22 0-22Z')); g.restore();
+    c.toBlob((b) => fetch('http://127.0.0.1:8154/' + (wide ? 'banner' : 'cover'), { method: 'POST', mode: 'no-cors', body: b }), 'image/png');
   });
 }, 400);
